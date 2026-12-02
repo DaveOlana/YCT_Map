@@ -32,6 +32,16 @@ test("open public menu owns an intentional layer above ordinary HUD contexts", (
   assert.doesNotMatch(template, /dataset-badge/);
 });
 
+test("public menu includes restrained YCT Alert Android download entry", () => {
+  assert.match(template, /class="yct-alert-disclosure"/);
+  assert.match(template, /<strong>YCT Alert<\/strong>/);
+  assert.match(template, /Campus safety and incident reporting\./);
+  assert.match(template, /Get the Android app/);
+  assert.match(template, /href="https:\/\/github\.com\/DaveOlana\/YCT_Alert\/releases\/latest\/download\/yct-alert\.apk"/);
+  assert.match(css, /\.yct-alert-disclosure\s*\{/);
+  assert.match(css, /\.team-menu-panel a\.yct-alert-link\s*\{/);
+});
+
 test("outside pointer and Escape close the menu without reaching controls underneath", () => {
   const state = harness();
   createDisclosureMenu(state);
